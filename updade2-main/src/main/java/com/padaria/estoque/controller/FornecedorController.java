@@ -43,9 +43,10 @@ public class FornecedorController {
     @FXML
     void salvar() {
         try {
-
-            verificaCampos();
-            verificaErros();
+            //Caso os campos necessários não forem preenchidos ou forem preenchidos de forma errada a função encerra e não é atualizado o banco de dados
+            if (!verificaCampos() || !verificaErros()) {
+                return;
+            }
 
             Fornecedor f = new Fornecedor(
                     0,
@@ -68,6 +69,11 @@ public class FornecedorController {
     void editar() {
         Fornecedor selecionado = tabelaFornecedores.getSelectionModel().getSelectedItem();
         if (selecionado != null) {
+            //Caso os campos necessários não forem preenchidos ou forem preenchidos de forma errada a função encerra e não é atualizado o banco de dados
+            if (!verificaCampos() || !verificaErros()) {
+                return;
+            }
+
             try {
                 selecionado.setNome(txtNome.getText());
                 selecionado.setTelefone(txtTelefone.getText());
@@ -133,25 +139,28 @@ public class FornecedorController {
 
 
     //Função que verifica se os campos nome e telefone estão sendo preenchidos
-    public void verificaCampos(){
+    public boolean verificaCampos(){
         if (txtNome.getText().isEmpty() || txtTelefone.getText().isEmpty()) {
             new Alert(Alert.AlertType.WARNING, "Preencha pelo menos Nome e Telefone").show();
-            return;
+            return false;
         }
+        return true;
     }
 
 
     //Função que aparece um aviso na tela caso ultrapasse o máximo de caracteres
-    public void verificaErros(){
+    public boolean verificaErros(){
         if (txtTelefone.getText().length() > 15) {
             new Alert(Alert.AlertType.WARNING, "Telefone muito longo! Máximo 15 dígitos.").show();
-            return;
+            return false;
         }else if (txtCidade.getText().length() > 60) {
             new Alert(Alert.AlertType.WARNING, "Cidade muito longa! Máximo 60 dígitos.").show();
-            return;
+            return false;
         }else if (txtEmail.getText().length() > 100) {
             new Alert(Alert.AlertType.WARNING, "Email muito longo! Máximo 100 dígitos.").show();
-            return;
+            return false;
         }
+
+        return true;
     }
 }

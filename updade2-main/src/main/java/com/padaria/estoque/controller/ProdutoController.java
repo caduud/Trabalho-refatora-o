@@ -42,15 +42,16 @@ public class ProdutoController {
                 return new javafx.beans.property.SimpleStringProperty("Erro");
             }
         });
-
         atualizarTabela();
     }
 
     @FXML
     void salvar() {
-
         try {
-            verificaCampos();
+            //Caso não seja true que todos os campos foram preenchidos a execução da função encerra antes de adicionar o valores ao banco de dados
+            if (!verificaCampos()) {
+                return;
+            }
 
             Produto p = new Produto(0,
                     txtNome.getText(),
@@ -62,7 +63,9 @@ public class ProdutoController {
             limparCampos();
             atualizarTabela();
         } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR, "Erro ao salvar os dados").show();
+            //Inserção da função verifica se o fornecedor existe antes de atualizar o banco de dados
+            String nome = "Cadastro";
+            verificaErros(e, nome);
         }
     }
 
@@ -82,7 +85,9 @@ public class ProdutoController {
 
                 new Alert(Alert.AlertType.INFORMATION, "Produto atualizado com sucesso!").show();
             } catch (SQLException e) {
-                new Alert(Alert.AlertType.ERROR, "Erro ao atualizar: " + e.getMessage()).show();
+                //Inserção da função verifica se o fornecedor existe antes de atualizar o banco de dados
+                String nome = "Atualizacao";
+                verificaErros(e, nome);
             }
         } else {
             new Alert(Alert.AlertType.WARNING, "Selecione um produto para editar.").show();
@@ -129,13 +134,23 @@ public class ProdutoController {
         }
     }
 
-
-
     //Função que verifica se todos os campos estão preenchidos
-    private void verificaCampos(){
+    private boolean verificaCampos(){
         if (txtNome.getText().isEmpty() || txtPreco.getText().isEmpty() || txtQuantidade.getText().isEmpty() || txtFornecedor.getText().isEmpty()) {
             new Alert(Alert.AlertType.WARNING, "Preencha todos os campos do Produto!").show();
-            return;
+            return false;
+        }
+        return true;
+    }
+
+
+    //Função verifica se o fornecedor existe, caso não é lançado um erro
+    private void verificaErros(Exception e, String nome){
+        String mensagemErro = e.getMessage();
+        if (mensagemErro.contains("fk_produto_fornecedor")) {
+            new Alert(Alert.AlertType.ERROR, "Erro de " +  nome + ": O fornecedor informado não existe. Por favor, verifique o ID do fornecedor.").show();
+        }else{
+            new Alert(Alert.AlertType.ERROR, "Ocorreu um erro inesperado. Verifique se todos os campos obrigatórios foram preenchidos.").show();
         }
     }
 }

@@ -19,10 +19,6 @@ public class ProdutoDAO implements InterfaceDAO<Produto>{
             ps.setInt(4, p.getIdFornecedor());
             ps.executeUpdate();
         }
-        catch (Exception e) {
-            String nome = "cadastro";
-            verificaErros(nome, e);
-        }
     }
 
     public void atualizar(Produto p) throws SQLException {
@@ -35,9 +31,6 @@ public class ProdutoDAO implements InterfaceDAO<Produto>{
             ps.setInt(4, p.getIdFornecedor());
             ps.setInt(5, p.getId());
             ps.executeUpdate();
-        }catch (Exception e) {
-            String nome = "edicao";
-            verificaErros(nome, e);
         }
     }
 
@@ -68,15 +61,5 @@ public class ProdutoDAO implements InterfaceDAO<Produto>{
             }
         }
         return lista;
-    }
-
-    //Função que exibe uma mensagem de erro mais amigavel para o usuário
-    public void verificaErros(String nome, Exception e){
-        String mensagemErro = e.getMessage();
-        if (mensagemErro.contains("produto_id_fornecedor_fkey")) {
-            new Alert(Alert.AlertType.ERROR, "Erro de " +  nome + " O fornecedor informado não existe. Por favor, verifique o ID do fornecedor.").show();
-        }else{
-            new Alert(Alert.AlertType.ERROR, "Ocorreu um erro inesperado. Verifique se todos os campos obrigatórios foram preenchidos.").show();
-        }
     }
 }
