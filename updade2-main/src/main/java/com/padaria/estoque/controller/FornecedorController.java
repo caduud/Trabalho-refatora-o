@@ -146,7 +146,7 @@ public class FornecedorController {
         if (txtTelefone.getText().length() > 15) {
             new Alert(Alert.AlertType.WARNING, "Telefone muito longo! Máximo 15 dígitos.").show();
             return;
-        }else if (txtTelefone.getText().length() > 60) {
+        }else if (txtCidade.getText().length() > 60) {
             new Alert(Alert.AlertType.WARNING, "Cidade muito longa! Máximo 60 dígitos.").show();
             return;
         }else if (txtEmail.getText().length() > 100) {
